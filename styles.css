@@ -1,0 +1,579 @@
+/* ═══════════════════════════════════════════════════════════
+   KERNEL DEFENDER — styles.css
+   Tema: Terminal retrofuturista / CRT scan-line aesthetic
+   ═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+/* ── Variables globales ── */
+:root {
+  --bg:        #020810;
+  --bg2:       #050f1a;
+  --panel:     #0a1628;
+  --border:    #0d2540;
+  --accent:    #00d4ff;
+  --accent2:   #ff6b35;
+  --green:     #39ff14;
+  --yellow:    #ffe53b;
+  --red:       #ff2255;
+  --white:     #e8f4fd;
+  --dim:       #4a7c9e;
+  --cpu-color: #00bfff;
+  --ram-color: #39ff14;
+  --io-color:  #ffe53b;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-head: 'Orbitron', monospace;
+  --hud-h-top: 64px;
+  --hud-h-bot: 68px;
+  --touch-pad: 160px;   /* altura extra en móvil para controles */
+}
+
+/* ── Reset base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+}
+
+/* ══════════════════════════════════════════════
+   PANTALLA GENÉRICA
+══════════════════════════════════════════════ */
+.screen {
+  position: fixed; inset: 0;
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 10;
+}
+.screen.active { display: flex; }
+
+/* ══════════════════════════════════════════════
+   PANTALLA DE INICIO
+══════════════════════════════════════════════ */
+#screen-start {
+  background: var(--bg);
+  overflow-y: auto;
+}
+
+.start-bg-grid {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridScroll 20s linear infinite;
+}
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 40px 40px; }
+}
+
+.start-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 18px; padding: 24px 16px; max-width: 700px; width: 100%;
+}
+
+/* Glitch title */
+.glitch-wrapper { text-align: center; }
+.glitch {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 8vw, 4rem);
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+  position: relative;
+  animation: flicker 4s infinite;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0; width: 100%;
+}
+.glitch::before {
+  color: var(--red); clip-path: polygon(0 30%, 100% 30%, 100% 55%, 0 55%);
+  animation: glitch1 3s infinite; opacity: .7;
+}
+.glitch::after {
+  color: var(--green); clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  animation: glitch2 3s infinite; opacity: .7;
+}
+@keyframes glitch1 {
+  0%,95%  { transform: none; }
+  96%     { transform: translateX(-4px); }
+  97%     { transform: translateX(4px); }
+  98%     { transform: translateX(-2px); }
+  100%    { transform: none; }
+}
+@keyframes glitch2 {
+  0%,92%  { transform: none; }
+  93%     { transform: translateX(3px); }
+  95%     { transform: translateX(-3px); }
+  100%    { transform: none; }
+}
+@keyframes flicker {
+  0%,95%,100% { opacity: 1; }
+  96%         { opacity: .85; }
+  98%         { opacity: .9; }
+}
+
+.subtitle {
+  font-size: .8rem; color: var(--dim); letter-spacing: 2px;
+  text-align: center;
+}
+
+/* Terminal box */
+.terminal-box {
+  background: rgba(0,20,40,.7);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 14px 18px;
+  border-radius: 4px;
+  width: 100%;
+  font-size: .82rem;
+  line-height: 1.9;
+}
+.c-green  { color: var(--green); }
+.c-red    { color: var(--red); }
+.c-yellow { color: var(--yellow); }
+
+/* Controls grid */
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px; width: 100%;
+}
+.ctrl-block {
+  background: rgba(0,20,40,.6);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px 14px;
+  font-size: .78rem;
+  line-height: 1.8;
+}
+.ctrl-block h3 {
+  font-family: var(--font-head);
+  font-size: .7rem; color: var(--accent);
+  margin-bottom: 8px; letter-spacing: 1px;
+}
+kbd {
+  display: inline-block;
+  background: var(--panel);
+  border: 1px solid var(--dim);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: .72rem;
+  color: var(--accent);
+}
+
+/* Botones */
+.btn-primary, .btn-secondary {
+  font-family: var(--font-head);
+  font-size: clamp(.8rem, 3vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: none; cursor: pointer;
+  border-radius: 4px;
+  padding: 14px 32px;
+  transition: all .15s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px var(--accent), 0 0 40px rgba(0,212,255,.3);
+}
+.btn-primary:hover, .btn-primary:active {
+  background: #fff;
+  box-shadow: 0 0 30px var(--accent), 0 0 60px rgba(0,212,255,.5);
+  transform: scale(1.03);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--dim);
+  border: 1px solid var(--dim);
+}
+.btn-secondary:hover, .btn-secondary:active {
+  color: var(--white); border-color: var(--white);
+}
+
+.hs-display {
+  font-size: .78rem; color: var(--dim);
+  letter-spacing: 2px;
+}
+.hs-display span { color: var(--yellow); }
+
+/* ══════════════════════════════════════════════
+   PANTALLA DE JUEGO
+══════════════════════════════════════════════ */
+#screen-game {
+  background: var(--bg);
+  flex-direction: column;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+/* HUD Superior */
+#hud-top {
+  width: 100%;
+  height: var(--hud-h-top);
+  background: rgba(5,15,26,.95);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 8px;
+  flex-shrink: 0;
+  backdrop-filter: blur(4px);
+}
+
+/* Barras de recursos */
+#resources {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+.resource-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.resource-bar label {
+  font-family: var(--font-head);
+  font-size: .6rem;
+  letter-spacing: 1px;
+  color: var(--dim);
+  flex-shrink: 0;
+  width: 26px;
+}
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255,255,255,.07);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width .3s ease, background .3s;
+  width: 100%;
+}
+.bar-fill.cpu   { background: var(--cpu-color); box-shadow: 0 0 6px var(--cpu-color); }
+.bar-fill.ram   { background: var(--ram-color); box-shadow: 0 0 6px var(--ram-color); }
+.bar-fill.io    { background: var(--io-color);  box-shadow: 0 0 6px var(--io-color); }
+.bar-fill.low   { animation: barPulse .6s infinite; }
+@keyframes barPulse {
+  0%,100% { opacity: 1; } 50% { opacity: .4; }
+}
+.resource-bar span {
+  font-size: .65rem; color: var(--white); flex-shrink: 0; width: 26px; text-align: right;
+}
+
+/* Score */
+#score-box {
+  display: flex; flex-direction: column; align-items: flex-end;
+  flex-shrink: 0; padding-left: 8px; border-left: 1px solid var(--border);
+}
+.score-label {
+  font-family: var(--font-head); font-size: .55rem; color: var(--dim);
+  letter-spacing: 2px;
+}
+#score-display {
+  font-family: var(--font-head); font-size: 1.3rem; color: var(--yellow);
+  font-weight: 700; text-shadow: 0 0 8px var(--yellow);
+}
+
+/* Canvas */
+#gameCanvas {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+
+/* HUD Inferior */
+#hud-bottom {
+  width: 100%;
+  height: var(--hud-h-bot);
+  background: rgba(5,15,26,.95);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Selector de armas */
+#weapon-selector {
+  display: flex;
+  gap: 6px;
+  height: 100%;
+  padding: 6px 12px;
+}
+.weapon-slot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: clamp(60px, 11vw, 90px);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(0,20,40,.6);
+  cursor: pointer;
+  transition: all .15s;
+  position: relative;
+  padding: 4px;
+}
+.weapon-slot.active {
+  border-color: var(--accent);
+  background: rgba(0,212,255,.12);
+  box-shadow: 0 0 10px rgba(0,212,255,.3);
+}
+.wkey {
+  font-family: var(--font-head); font-size: .55rem;
+  color: var(--dim); position: absolute; top: 4px; left: 6px;
+}
+.wname {
+  font-family: var(--font-head); font-size: .6rem; color: var(--accent);
+  font-weight: 700; text-align: center;
+}
+.wsub {
+  font-size: .5rem; color: var(--dim); text-align: center;
+}
+
+/* ══════════════════════════════════════════════
+   CONTROLES TÁCTILES
+══════════════════════════════════════════════ */
+#touch-controls {
+  display: none;  /* se activa en móvil via JS o media query */
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--touch-pad);
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Joystick */
+#joystick-zone {
+  position: absolute;
+  left: 20px; bottom: 12px;
+  width: 130px; height: 130px;
+  pointer-events: all;
+}
+#joystick-base {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(0,212,255,.07);
+  border: 2px solid rgba(0,212,255,.25);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 20px rgba(0,212,255,.1);
+}
+#joystick-knob {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(0,212,255,.9), rgba(0,100,180,.7));
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  position: absolute;
+  transition: box-shadow .1s;
+}
+
+/* Zona de botones de acción */
+#action-zone {
+  position: absolute;
+  right: 20px; bottom: 12px;
+  display: flex;
+  gap: 16px;
+  pointer-events: all;
+}
+.action-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 2px solid;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all .1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.action-btn span {
+  font-family: var(--font-head);
+  font-size: .45rem;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+.fire-btn {
+  background: rgba(255,107,53,.15);
+  border-color: var(--accent2);
+  color: var(--accent2);
+  box-shadow: 0 0 14px rgba(255,107,53,.3);
+}
+.fire-btn:active {
+  background: rgba(255,107,53,.4);
+  box-shadow: 0 0 24px rgba(255,107,53,.6);
+  transform: scale(.92);
+}
+.dash-btn {
+  background: rgba(0,212,255,.1);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 14px rgba(0,212,255,.2);
+}
+.dash-btn:active {
+  background: rgba(0,212,255,.3);
+  box-shadow: 0 0 24px rgba(0,212,255,.5);
+  transform: scale(.92);
+}
+
+/* Barra táctil de armas */
+#touch-weapon-bar {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  pointer-events: all;
+}
+.twbtn {
+  font-family: var(--font-head);
+  font-size: .65rem;
+  width: 42px; height: 42px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(0,20,40,.7);
+  color: var(--dim);
+  cursor: pointer;
+  transition: all .1s;
+  letter-spacing: 1px;
+}
+.twbtn.active {
+  border-color: var(--accent);
+  background: rgba(0,212,255,.15);
+  color: var(--accent);
+  box-shadow: 0 0 8px rgba(0,212,255,.4);
+}
+.twbtn:active {
+  transform: scale(.9);
+}
+
+/* ══════════════════════════════════════════════
+   PANTALLA GAME OVER
+══════════════════════════════════════════════ */
+#screen-gameover {
+  background: radial-gradient(ellipse at center, rgba(255,34,85,.08) 0%, var(--bg) 70%);
+}
+.go-content {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 18px; padding: 24px 16px; max-width: 500px; width: 100%;
+  text-align: center;
+}
+.go-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 900;
+  color: var(--red);
+  text-shadow: 0 0 20px var(--red), 0 0 40px rgba(255,34,85,.5);
+  animation: flicker 2s infinite;
+}
+.go-sub {
+  color: var(--dim); font-size: .78rem; letter-spacing: 2px;
+}
+.go-stats {
+  width: 100%;
+  background: rgba(0,20,40,.7);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.stat-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: .82rem;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-row span:last-child {
+  font-family: var(--font-head);
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════
+   FLOATING DAMAGE NUMBERS (generados por JS)
+══════════════════════════════════════════════ */
+.dmg-float {
+  position: fixed;
+  font-family: var(--font-head);
+  font-size: .75rem;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 100;
+  animation: floatUp .9s ease-out forwards;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+
+/* ══════════════════════════════════════════════
+   SCAN LINE overlay (CRT effect)
+══════════════════════════════════════════════ */
+#screen-game::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0,0,0,.08) 3px,
+    rgba(0,0,0,.08) 4px
+  );
+  pointer-events: none;
+  z-index: 200;
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE — MÓVIL
+══════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  :root {
+    --hud-h-top: 56px;
+    --hud-h-bot: 58px;
+    --touch-pad: 170px;
+  }
+
+  .resource-bar label { width: 22px; font-size: .55rem; }
+  .resource-bar span  { width: 22px; font-size: .55rem; }
+  #score-display      { font-size: 1rem; }
+
+  #weapon-selector { gap: 3px; padding: 4px 6px; }
+  .weapon-slot { width: clamp(48px, 17vw, 72px); }
+  .wname { font-size: .52rem; }
+  .wsub  { font-size: .42rem; }
+
+  .controls-grid { grid-template-columns: 1fr; }
+}
+
+/* En dispositivos táctiles, mostrar controles táctiles */
+@media (hover: none) and (pointer: coarse) {
+  #touch-controls { display: block; }
+  /* Reducir el canvas para dar espacio a los controles */
+  #gameCanvas { margin-bottom: var(--touch-pad); }
+}
+
+/* ══════════════════════════════════════════════
+   SCROLLBAR personalizado
+══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }

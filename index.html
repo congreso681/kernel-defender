@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>KERNEL DEFENDER — PID 0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       PANTALLA DE INICIO
+  ════════════════════════════════════════════════ -->
+  <div id="screen-start" class="screen active">
+    <div class="start-bg-grid"></div>
+    <div class="start-content">
+      <div class="glitch-wrapper">
+        <h1 class="glitch" data-text="KERNEL DEFENDER">KERNEL DEFENDER</h1>
+      </div>
+      <p class="subtitle">// Sistema NEXUS comprometido — PID 0 activo //</p>
+      <div class="terminal-box">
+        <p><span class="c-green">INIT-0@NEXUS:~$</span> Procesos corruptos detectados...</p>
+        <p><span class="c-red">ALERTA:</span> Zombie × Orphan × Daemon × Fork Bomb × Page Fault × Race Condition</p>
+        <p><span class="c-yellow">MISIÓN:</span> Envía señales SIGKILL antes de que consuman CPU/RAM/I/O</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="ctrl-block">
+          <h3>⌨ TECLADO</h3>
+          <p>Mover: <kbd>WASD</kbd> / <kbd>↑↓←→</kbd></p>
+          <p>Disparar: <kbd>ESPACIO</kbd></p>
+          <p>Dash: <kbd>SHIFT</kbd></p>
+          <p>Armas: <kbd>1</kbd>–<kbd>5</kbd></p>
+        </div>
+        <div class="ctrl-block">
+          <h3>📱 TÁCTIL</h3>
+          <p>Joystick izq → Mover</p>
+          <p>Botón 🔥 → Disparar</p>
+          <p>Botón ⚡ → Dash</p>
+          <p>Botones W1–W5 → Armas</p>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn-primary">[ INICIAR SISTEMA ]</button>
+      <p class="hs-display">HIGH SCORE: <span id="hs-value">0</span></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       PANTALLA DE JUEGO
+  ════════════════════════════════════════════════ -->
+  <div id="screen-game" class="screen">
+
+    <!-- HUD superior -->
+    <div id="hud-top">
+      <div id="resources">
+        <div class="resource-bar">
+          <label>CPU</label>
+          <div class="bar-track"><div id="bar-cpu" class="bar-fill cpu"></div></div>
+          <span id="val-cpu">100</span>
+        </div>
+        <div class="resource-bar">
+          <label>RAM</label>
+          <div class="bar-track"><div id="bar-ram" class="bar-fill ram"></div></div>
+          <span id="val-ram">100</span>
+        </div>
+        <div class="resource-bar">
+          <label>I/O</label>
+          <div class="bar-track"><div id="bar-io" class="bar-fill io"></div></div>
+          <span id="val-io">100</span>
+        </div>
+      </div>
+
+      <div id="score-box">
+        <span class="score-label">SCORE</span>
+        <span id="score-display">0</span>
+      </div>
+    </div>
+
+    <!-- Canvas principal -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD inferior — selector de armas -->
+    <div id="hud-bottom">
+      <div id="weapon-selector">
+        <div class="weapon-slot active" id="ws-1" data-weapon="0">
+          <span class="wkey">1</span>
+          <span class="wname">FIFO</span>
+          <span class="wsub">Blaster</span>
+        </div>
+        <div class="weapon-slot" id="ws-2" data-weapon="1">
+          <span class="wkey">2</span>
+          <span class="wname">Quantum</span>
+          <span class="wsub">Burst</span>
+        </div>
+        <div class="weapon-slot" id="ws-3" data-weapon="2">
+          <span class="wkey">3</span>
+          <span class="wname">Priority</span>
+          <span class="wsub">Sniper</span>
+        </div>
+        <div class="weapon-slot" id="ws-4" data-weapon="3">
+          <span class="wkey">4</span>
+          <span class="wname">Multi</span>
+          <span class="wsub">Array</span>
+        </div>
+        <div class="weapon-slot" id="ws-5" data-weapon="4">
+          <span class="wkey">5</span>
+          <span class="wname">Quick</span>
+          <span class="wsub">Term.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CONTROLES TÁCTILES ══ -->
+    <div id="touch-controls">
+
+      <!-- Joystick izquierdo -->
+      <div id="joystick-zone">
+        <div id="joystick-base">
+          <div id="joystick-knob"></div>
+        </div>
+      </div>
+
+      <!-- Botones de acción derecha -->
+      <div id="action-zone">
+        <button id="btn-dash" class="action-btn dash-btn">⚡<span>DASH</span></button>
+        <button id="btn-fire" class="action-btn fire-btn">🔥<span>FIRE</span></button>
+      </div>
+
+      <!-- Selector táctil de armas -->
+      <div id="touch-weapon-bar">
+        <button class="twbtn active" data-weapon="0">W1</button>
+        <button class="twbtn" data-weapon="1">W2</button>
+        <button class="twbtn" data-weapon="2">W3</button>
+        <button class="twbtn" data-weapon="3">W4</button>
+        <button class="twbtn" data-weapon="4">W5</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       PANTALLA DE GAME OVER
+  ════════════════════════════════════════════════ -->
+  <div id="screen-gameover" class="screen">
+    <div class="go-content">
+      <h2 class="go-title">KERNEL PANIC</h2>
+      <p class="go-sub">// El sistema NEXUS ha colapsado //</p>
+      <div class="go-stats">
+        <div class="stat-row"><span>SCORE FINAL</span><span id="go-score">0</span></div>
+        <div class="stat-row"><span>HIGH SCORE</span><span id="go-hs">0</span></div>
+        <div class="stat-row"><span>ENEMIGOS ELIMINADOS</span><span id="go-kills">0</span></div>
+        <div class="stat-row"><span>RECURSO CRÍTICO</span><span id="go-cause" class="c-red">—</span></div>
+      </div>
+      <button id="btn-restart" class="btn-primary">[ REINICIAR SISTEMA ]</button>
+      <button id="btn-menu" class="btn-secondary">[ MENÚ PRINCIPAL ]</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
