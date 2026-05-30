@@ -1,11 +1,5 @@
-/* ═══════════════════════════════════════════════════════════
-   KERNEL DEFENDER — styles.css
-   Tema: Terminal retrofuturista / CRT scan-line aesthetic
-   ═══════════════════════════════════════════════════════════ */
-
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
 
-/* ── Variables globales ── */
 :root {
   --bg:        #020810;
   --bg2:       #050f1a;
@@ -25,10 +19,9 @@
   --font-head: 'Orbitron', monospace;
   --hud-h-top: 64px;
   --hud-h-bot: 68px;
-  --touch-pad: 160px;   /* altura extra en móvil para controles */
+  --touch-pad: 160px;
 }
 
-/* ── Reset base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
@@ -42,9 +35,6 @@ html, body {
   user-select: none;
 }
 
-/* ══════════════════════════════════════════════
-   PANTALLA GENÉRICA
-══════════════════════════════════════════════ */
 .screen {
   position: fixed; inset: 0;
   display: none; flex-direction: column;
@@ -53,9 +43,6 @@ html, body {
 }
 .screen.active { display: flex; }
 
-/* ══════════════════════════════════════════════
-   PANTALLA DE INICIO
-══════════════════════════════════════════════ */
 #screen-start {
   background: var(--bg);
   overflow-y: auto;
@@ -80,7 +67,6 @@ html, body {
   gap: 18px; padding: 24px 16px; max-width: 700px; width: 100%;
 }
 
-/* Glitch title */
 .glitch-wrapper { text-align: center; }
 .glitch {
   font-family: var(--font-head);
@@ -127,7 +113,6 @@ html, body {
   text-align: center;
 }
 
-/* Terminal box */
 .terminal-box {
   background: rgba(0,20,40,.7);
   border: 1px solid var(--border);
@@ -142,7 +127,6 @@ html, body {
 .c-red    { color: var(--red); }
 .c-yellow { color: var(--yellow); }
 
-/* Controls grid */
 .controls-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -171,7 +155,6 @@ kbd {
   color: var(--accent);
 }
 
-/* Botones */
 .btn-primary, .btn-secondary {
   font-family: var(--font-head);
   font-size: clamp(.8rem, 3vw, 1rem);
@@ -207,9 +190,6 @@ kbd {
 }
 .hs-display span { color: var(--yellow); }
 
-/* ══════════════════════════════════════════════
-   PANTALLA DE JUEGO
-══════════════════════════════════════════════ */
 #screen-game {
   background: var(--bg);
   flex-direction: column;
@@ -217,7 +197,6 @@ kbd {
   justify-content: flex-start;
 }
 
-/* HUD Superior */
 #hud-top {
   width: 100%;
   height: var(--hud-h-top);
@@ -232,7 +211,6 @@ kbd {
   backdrop-filter: blur(4px);
 }
 
-/* Barras de recursos */
 #resources {
   display: flex;
   gap: 10px;
@@ -278,7 +256,6 @@ kbd {
   font-size: .65rem; color: var(--white); flex-shrink: 0; width: 26px; text-align: right;
 }
 
-/* Score */
 #score-box {
   display: flex; flex-direction: column; align-items: flex-end;
   flex-shrink: 0; padding-left: 8px; border-left: 1px solid var(--border);
@@ -292,7 +269,6 @@ kbd {
   font-weight: 700; text-shadow: 0 0 8px var(--yellow);
 }
 
-/* Canvas */
 #gameCanvas {
   display: block;
   flex: 1;
@@ -302,7 +278,6 @@ kbd {
   image-rendering: pixelated;
 }
 
-/* HUD Inferior */
 #hud-bottom {
   width: 100%;
   height: var(--hud-h-bot);
@@ -314,7 +289,6 @@ kbd {
   flex-shrink: 0;
 }
 
-/* Selector de armas */
 #weapon-selector {
   display: flex;
   gap: 6px;
@@ -349,11 +323,8 @@ kbd {
   font-size: .5rem; color: var(--dim); text-align: center;
 }
 
-/* ══════════════════════════════════════════════
-   CONTROLES TÁCTILES
-══════════════════════════════════════════════ */
 #touch-controls {
-  display: none;  /* se activa en móvil via JS o media query */
+  display: none;
   position: fixed;
   bottom: 0; left: 0; right: 0;
   height: var(--touch-pad);
@@ -361,7 +332,6 @@ kbd {
   z-index: 50;
 }
 
-/* Joystick */
 #joystick-zone {
   position: absolute;
   left: 20px; bottom: 12px;
@@ -384,10 +354,8 @@ kbd {
   border: 2px solid var(--accent);
   box-shadow: 0 0 12px var(--accent);
   position: absolute;
-  transition: box-shadow .1s;
 }
 
-/* Zona de botones de acción */
 #action-zone {
   position: absolute;
   right: 20px; bottom: 12px;
@@ -404,7 +372,6 @@ kbd {
   line-height: 1;
   cursor: pointer;
   transition: all .1s;
-  -webkit-tap-highlight-color: transparent;
 }
 .action-btn span {
   font-family: var(--font-head);
@@ -435,7 +402,6 @@ kbd {
   transform: scale(.92);
 }
 
-/* Barra táctil de armas */
 #touch-weapon-bar {
   position: absolute;
   left: 50%; transform: translateX(-50%);
@@ -462,13 +428,8 @@ kbd {
   color: var(--accent);
   box-shadow: 0 0 8px rgba(0,212,255,.4);
 }
-.twbtn:active {
-  transform: scale(.9);
-}
+.twbtn:active { transform: scale(.9); }
 
-/* ══════════════════════════════════════════════
-   PANTALLA GAME OVER
-══════════════════════════════════════════════ */
 #screen-gameover {
   background: radial-gradient(ellipse at center, rgba(255,34,85,.08) 0%, var(--bg) 70%);
 }
@@ -485,9 +446,7 @@ kbd {
   text-shadow: 0 0 20px var(--red), 0 0 40px rgba(255,34,85,.5);
   animation: flicker 2s infinite;
 }
-.go-sub {
-  color: var(--dim); font-size: .78rem; letter-spacing: 2px;
-}
+.go-sub { color: var(--dim); font-size: .78rem; letter-spacing: 2px; }
 .go-stats {
   width: 100%;
   background: rgba(0,20,40,.7);
@@ -508,9 +467,6 @@ kbd {
   font-weight: 700;
 }
 
-/* ══════════════════════════════════════════════
-   FLOATING DAMAGE NUMBERS (generados por JS)
-══════════════════════════════════════════════ */
 .dmg-float {
   position: fixed;
   font-family: var(--font-head);
@@ -525,9 +481,6 @@ kbd {
   100% { transform: translateY(-40px); opacity: 0; }
 }
 
-/* ══════════════════════════════════════════════
-   SCAN LINE overlay (CRT effect)
-══════════════════════════════════════════════ */
 #screen-game::after {
   content: '';
   position: fixed; inset: 0;
@@ -542,38 +495,34 @@ kbd {
   z-index: 200;
 }
 
-/* ══════════════════════════════════════════════
-   RESPONSIVE — MÓVIL
-══════════════════════════════════════════════ */
 @media (max-width: 600px) {
   :root {
     --hud-h-top: 56px;
     --hud-h-bot: 58px;
     --touch-pad: 170px;
   }
-
   .resource-bar label { width: 22px; font-size: .55rem; }
   .resource-bar span  { width: 22px; font-size: .55rem; }
   #score-display      { font-size: 1rem; }
-
   #weapon-selector { gap: 3px; padding: 4px 6px; }
   .weapon-slot { width: clamp(48px, 17vw, 72px); }
   .wname { font-size: .52rem; }
   .wsub  { font-size: .42rem; }
-
   .controls-grid { grid-template-columns: 1fr; }
 }
 
-/* En dispositivos táctiles, mostrar controles táctiles */
 @media (hover: none) and (pointer: coarse) {
   #touch-controls { display: block; }
-  /* Reducir el canvas para dar espacio a los controles */
-  #gameCanvas { margin-bottom: var(--touch-pad); }
+  #gameCanvas { 
+    position: absolute;
+    top: var(--hud-h-top);
+    left: 0;
+    width: 100%;
+    height: calc(100vh - var(--hud-h-top) - var(--touch-pad) - var(--hud-h-bot));
+    margin-bottom: 0 !important;
+  }
 }
 
-/* ══════════════════════════════════════════════
-   SCROLLBAR personalizado
-══════════════════════════════════════════════ */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
